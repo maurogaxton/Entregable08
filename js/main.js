@@ -30,7 +30,7 @@ function mostrarCatalogo(catalogoPersiste) {
 // Agrega productos nuevos
 formCatalogo.addEventListener("submit", (e) => {
     e.preventDefault()
-
+ 
     let nuevoId
     if (catalogoPersiste.length===0) {
         nuevoId = 1
@@ -38,6 +38,8 @@ formCatalogo.addEventListener("submit", (e) => {
         nuevoId = catalogoPersiste[catalogoPersiste.length - 1].id
         nuevoId++
     }
+
+    // Se resolverá a futuro si lleva la fecha de elaboracion
     let datoSinDefinir
     let anioElaborado = datoSinDefinir ?? "A considerar"
 
