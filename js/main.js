@@ -39,25 +39,27 @@ formCatalogo.addEventListener("submit", (e) => {
         nuevoId++
     }
 
-    // Se resolverá a futuro si lleva la fecha de elaboracion
+    
     let datoSinDefinir
-    let anioElaborado = datoSinDefinir ?? "A considerar"
-
+    let descuento = datoSinDefinir ?? "A considerar" // Se resolverá a futuro si aplica o no
     const nuevoProducto = {
         id: nuevoId,
         nombre: document.getElementById("nombre").value.trim(),
-        fechaElaborado: anioElaborado,
+        aplicaDescuento: descuento,
         origen: document.getElementById("origen").value.trim(),
         presentacion: document.getElementById("presentacion").value.trim(),
         precio: Number(document.getElementById("precio").value),
         stock: Number(document.getElementById("stock").value)
     }
-
     catalogoPersiste.push(nuevoProducto)
     localStorage.setItem("catalogoPersiste", JSON.stringify(catalogoPersiste))
     formCatalogo.reset()
+        
+    //Destructuring para manejo de mensaje en DOM
     const msj = document.querySelector("#mensaje")
-    msj.textContent = "¡Nuevo producto añadido!"
+    const {id, nombre} = nuevoProducto
+    msj.textContent = "¡Nuevo producto con ID: " + id + " y nombre: " + nombre + " añadido!"
+
     mostrarCatalogo(catalogoPersiste)
 })
 
@@ -70,7 +72,6 @@ function eliminarItem(id, card) {
     localStorage.setItem("catalogoPersiste", JSON.stringify(catalogoPersiste))
     mostrarCatalogo(catalogoPersiste)
 }
-
 
 //Detecta cuando ingresamos algun contenido a los input
 let msjInput
