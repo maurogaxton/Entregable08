@@ -1,5 +1,9 @@
 
 let catalogoPersiste = JSON.parse(localStorage.getItem("catalogoPersiste")) || []
+const msj = document.querySelector("#mensaje")
+const cargaMensaje = catalogoPersiste.length > 0 ? "Catalogo cargado" : "Sin productos"
+msj.textContent = cargaMensaje
+
 const contenedorCatalogo = document.getElementById("catalogo")
 const formCatalogo = document.getElementById("form-catalogo")
 mostrarCatalogo(catalogoPersiste)
@@ -18,9 +22,7 @@ function mostrarCatalogo(catalogoPersiste) {
         card.querySelector("#eliminar").addEventListener("click", () => eliminarItem(producto.id, card))
         contenedorCatalogo.appendChild(card)
         
-       
     })
-    
 }
 
 // Agrega productos nuevos
