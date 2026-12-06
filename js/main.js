@@ -1,7 +1,7 @@
 
 let catalogoPersiste = JSON.parse(localStorage.getItem("catalogoPersiste")) || []
 const msj = document.querySelector("#mensaje")
-const cargaMensaje = catalogoPersiste.length > 0 ? "Catalogo cargado" : "Sin productos"
+const cargaMensaje = catalogoPersiste.length > 0 ? "Catalogo" : "Sin productos"
 msj.textContent = cargaMensaje
 
 const contenedorCatalogo = document.getElementById("catalogo")
@@ -13,10 +13,12 @@ function mostrarCatalogo(catalogoPersiste) {
     contenedorCatalogo.innerHTML = ""
     catalogoPersiste.forEach(producto => {
         let card = document.createElement("div")
-        card.innerHTML = `<span class="card-id">ID: ${producto.id}</span>
-                    <h3 class="card-nombre">Producto: ${producto.nombre}</h3>
-                    <p>Precio: $${producto.precio}</p>
-                    <p>Stock: ${producto.stock}</p>
+        card.innerHTML = `<span class="card-id">ID: ${producto.id} </span>
+                    <h3 class="card-nombre">Producto: ${producto.nombre} </h3>
+                    <p>Origen: ${producto.origen} </p>
+                    <p>Presentacion: ${producto.presentacion} </p>
+                    <p>Precio: $${producto.precio} </p>
+                    <p>Stock: ${producto.stock} </p>
                     <button class="btn" id="eliminar">Eliminar</button>
                     `
         card.querySelector("#eliminar").addEventListener("click", () => eliminarItem(producto.id, card))
@@ -36,10 +38,13 @@ formCatalogo.addEventListener("submit", (e) => {
         nuevoId = catalogoPersiste[catalogoPersiste.length - 1].id
         nuevoId++
     }
-    
+    let datoSinDefinir
+    let anioElaborado = datoSinDefinir ?? "A considerar"
+
     const nuevoProducto = {
         id: nuevoId,
         nombre: document.getElementById("nombre").value.trim(),
+        fechaElaborado: anioElaborado,
         origen: document.getElementById("origen").value.trim(),
         presentacion: document.getElementById("presentacion").value.trim(),
         precio: Number(document.getElementById("precio").value),

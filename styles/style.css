@@ -19,7 +19,7 @@ body {
 }
 
 div{
-  gap: 24px;
+  gap: 48px;
   padding: 8px;
   border : solid 1px #FF6216;
   justify-content:space-between;
@@ -57,4 +57,9 @@ div{
 }
 #mensaje{
   background-color: #FF6216;
+}
+
+p {
+  padding: 4px;
+  
 }
